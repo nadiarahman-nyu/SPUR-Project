@@ -1,0 +1,5 @@
+product,category,inventory,units_sold,previous_units_sold,search_change_pct,social_change_pct,material_cost_change_pct,emissions_kg_per_unit,lead_time_days
+Everyday cotton tee,Tops,760,520,480,8,11,3,2.4,28
+Relaxed denim jean,Denim,310,410,350,21,26,6,7.8,42
+Linen blend shirt,Tops,480,300,330,-5,2,4,3.1,35
+Knit cardigan,Knitwear,690,260,295,-12,-8,2,5.2,49

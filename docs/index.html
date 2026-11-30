@@ -3,46 +3,48 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f7f3">
+    <meta name="theme-color" content="#f8f6fa">
     <title>SPUR | Sustainable demand planning</title>
     <style>
       :root {
         color-scheme: light;
-        --ink: #17241f;
-        --muted: #64736c;
-        --line: #e2e8e1;
+        --ink: #211a29;
+        --muted: #6d6574;
+        --line: #e7e0ed;
         --paper: #fff;
-        --canvas: #f5f7f3;
-        --green: #176b4a;
-        --green-dark: #10553a;
-        --green-pale: #e8f3ec;
+        --canvas: #f8f6fa;
+        --purple: #70489a;
+        --purple-dark: #513477;
+        --purple-pale: #f0eaf7;
+        --forecast-green: #67a884;
+        --inventory-red: #c94f50;
         --amber: #9c6013;
         --amber-pale: #fff4dc;
         --red: #a63e36;
         --red-pale: #faeae7;
-        --shadow: 0 12px 32px rgb(26 49 37 / 5%);
+        --shadow: 0 12px 32px rgb(42 29 52 / 5%);
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
 
       * { box-sizing: border-box; }
       body { margin: 0; background: var(--canvas); color: var(--ink); }
       button, input { font: inherit; }
-      a { color: var(--green-dark); }
+      a { color: var(--purple-dark); }
       button { cursor: pointer; }
       .shell { max-width: 1440px; margin: 0 auto; padding: 28px 36px 56px; }
       .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 36px; }
       .brand { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 750; letter-spacing: -.03em; }
-      .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: var(--green); color: white; font-size: 18px; }
+      .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: var(--purple); color: white; font-size: 18px; }
       .top-note { color: var(--muted); font-size: 12px; }
       .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
       .site-nav a { padding: 8px 10px; border-radius: 8px; color: #536258; font-size: 11px; font-weight: 700; text-decoration: none; }
-      .site-nav a:hover, .site-nav a[aria-current="page"] { background: var(--green-pale); color: var(--green-dark); }
+      .site-nav a:hover, .site-nav a[aria-current="page"] { background: var(--purple-pale); color: var(--purple-dark); }
       .hero { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
-      .eyebrow { margin: 0 0 10px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+      .eyebrow { margin: 0 0 10px; color: var(--purple); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
       h1 { margin: 0; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -.055em; }
       .hero-copy { max-width: 680px; margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
-      .demo-badge, .tag { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #d5e5d9; border-radius: 999px; background: var(--green-pale); color: var(--green-dark); font-size: 11px; font-weight: 750; white-space: nowrap; }
-      .dot { width: 7px; height: 7px; border-radius: 50%; background: #368b5f; }
+      .demo-badge, .tag { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #ded2eb; border-radius: 999px; background: var(--purple-pale); color: var(--purple-dark); font-size: 11px; font-weight: 750; white-space: nowrap; }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple); }
       .layout { display: grid; grid-template-columns: minmax(280px, 350px) minmax(0, 1fr); align-items: start; gap: 20px; }
       .card { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); }
       .inputs { padding: 20px; }
@@ -52,23 +54,26 @@
       .field { margin: 0 0 14px; }
       .field label { display: block; margin-bottom: 6px; color: #435149; font-size: 11px; font-weight: 700; }
       .field input { width: 100%; min-height: 39px; padding: 9px 11px; border: 1px solid #dce4dc; border-radius: 9px; outline: none; background: white; color: var(--ink); font-size: 12px; }
-      .field input:focus { border-color: #69a283; box-shadow: 0 0 0 3px rgb(23 107 74 / 10%); }
+      .field input:focus { border-color: #9c7abd; box-shadow: 0 0 0 3px rgb(112 72 154 / 10%); }
       .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .field-hint { display: block; margin-top: 5px; color: #859088; font-size: 10px; line-height: 1.45; }
       .subsection { margin: 19px 0 13px; padding-top: 17px; border-top: 1px solid #edf0ec; }
       .subsection-title { margin: 0 0 10px; font-size: 12px; }
       .source-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
       .source-links a { padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; color: #4b5c53; font-size: 10px; text-decoration: none; }
-      .source-links a:hover { border-color: #8db49c; color: var(--green-dark); }
-      .upload-box { padding: 12px; border: 1px dashed #b6c8ba; border-radius: 10px; background: #fafcf9; }
+      .source-links a:hover { border-color: #a68bc1; color: var(--purple-dark); }
+      .upload-box { padding: 12px; border: 1px dashed #c9b9db; border-radius: 10px; background: #fcfaff; }
       .upload-box input { width: 100%; color: var(--muted); font-size: 11px; }
       .upload-box p { margin: 8px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+      .upload-status { margin-top: 8px; color: var(--purple-dark); font-size: 10px; line-height: 1.5; }
+      .quarterly-card[hidden] { display: none; }
+      .quarterly-summary { margin: -5px 0 14px; color: var(--muted); font-size: 11px; line-height: 1.5; }
       .button-row { display: flex; gap: 8px; margin-top: 16px; }
-      .button { min-height: 40px; padding: 9px 13px; border: 1px solid transparent; border-radius: 9px; background: var(--green); color: white; font-size: 12px; font-weight: 750; }
-      .button:hover { background: var(--green-dark); }
+      .button { min-height: 40px; padding: 9px 13px; border: 1px solid transparent; border-radius: 9px; background: var(--purple); color: white; font-size: 12px; font-weight: 750; }
+      .button:hover { background: var(--purple-dark); }
       .button.secondary { border-color: var(--line); background: white; color: #405147; }
-      .button.secondary:hover { background: #f5f8f4; }
-      .button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #8fc1a3; outline-offset: 2px; }
+      .button.secondary:hover { background: #f7f3fa; }
+      .button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #b99bd5; outline-offset: 2px; }
       .error { display: none; margin-top: 12px; padding: 10px; border-radius: 8px; background: var(--red-pale); color: var(--red); font-size: 11px; line-height: 1.5; }
       .main-column { display: grid; gap: 16px; min-width: 0; }
       .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -88,13 +93,13 @@
       .chart-name { overflow: hidden; color: #435149; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
       .bar-track { height: 10px; overflow: hidden; border-radius: 99px; background: #edf1ec; }
       .bar-pair { display: grid; gap: 3px; }
-      .bar-fill { height: 100%; border-radius: inherit; background: #67a884; }
-      .bar-fill.surplus { background: #dfa456; }
+      .bar-fill { height: 100%; border-radius: inherit; background: var(--forecast-green); }
+      .bar-fill.inventory { background: var(--inventory-red); }
       .chart-number { color: #47574e; font-size: 10px; text-align: right; }
       .chart-legend { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 16px; color: var(--muted); font-size: 10px; }
       .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-      .legend-swatch { width: 9px; height: 9px; border-radius: 3px; background: #67a884; }
-      .legend-swatch.gold { background: #dfa456; }
+      .legend-swatch { width: 9px; height: 9px; border-radius: 3px; background: var(--forecast-green); }
+      .legend-swatch.inventory { background: var(--inventory-red); }
       .table-wrap { overflow-x: auto; }
       table { width: 100%; border-collapse: collapse; text-align: left; }
       th { padding: 10px 9px; border-bottom: 1px solid var(--line); color: #78857d; font-size: 10px; font-weight: 700; white-space: nowrap; }
@@ -103,7 +108,7 @@
       td:first-child { color: var(--ink); font-weight: 700; }
       .status { display: inline-flex; padding: 5px 8px; border-radius: 99px; font-size: 9px; font-weight: 750; }
       .status.reduce { background: var(--amber-pale); color: var(--amber); }
-      .status.replenish { background: var(--green-pale); color: var(--green-dark); }
+      .status.replenish { background: var(--purple-pale); color: var(--purple-dark); }
       .status.hold { background: #edf1ee; color: #5b6860; }
       .decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
       .decision { padding: 13px; border: 1px solid #e8ede7; border-radius: 11px; background: #fbfcfa; }
@@ -157,7 +162,7 @@
       <section class="hero" aria-labelledby="page-title">
         <div>
           <p class="eyebrow">Plan less waste into the system</p>
-          <h1 id="page-title">Demand signals, <span style="color: var(--green)">better decisions.</span></h1>
+          <h1 id="page-title">Demand signals, <span style="color: var(--purple)">better decisions.</span></h1>
           <p class="hero-copy">Combine a brand’s reported business context with product-level sales, stock and public-interest signals. Explore how a cautious forecast can guide lower-waste inventory choices.</p>
         </div>
         <div class="demo-badge"><span class="dot"></span><span id="mode-label">Illustrative sample data</span></div>
@@ -244,12 +249,13 @@
           </div>
 
           <div class="subsection">
-            <h3 class="subsection-title">Product-level data</h3>
+            <h3 class="subsection-title">Import company or product data</h3>
             <div class="upload-box">
-              <input id="csv-file" type="file" accept=".csv,text/csv" aria-label="Upload product sales and inventory CSV">
-              <p>Upload CSV with columns: <code>product, inventory, units_sold</code>. Optional: <code>category, previous_units_sold, search_change_pct, social_change_pct, material_cost_change_pct, emissions_kg_per_unit, lead_time_days, source_url</code>.</p>
+              <input id="csv-file" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" aria-label="Upload product data CSV or Excel workbook">
+              <p>Upload product data as CSV or Excel (<code>product, inventory, units_sold</code>), or an Excel workbook with a quarterly table containing a quarter/period, production units, and financial columns such as revenue or profit.</p>
+              <p id="upload-status" class="upload-status" aria-live="polite">Excel workbooks are parsed in your browser. Product data optional columns: <code>category, previous_units_sold, search_change_pct, social_change_pct, material_cost_change_pct, emissions_kg_per_unit, lead_time_days, source_url</code>.</p>
             </div>
-            <span class="field-hint">For an actual brand, use authorized product/store data. Public filings alone cannot reliably create SKU-level forecasts.</span>
+            <span class="field-hint">Quarterly company totals stay separate from the product forecast; use authorized product/store data for SKU-level results.</span>
           </div>
 
           <div class="button-row">
@@ -286,6 +292,23 @@
           <div class="card context-strip" id="filing-context" aria-live="polite"></div>
           <div class="card source-references" id="source-references" aria-label="Input source references"></div>
 
+          <article class="card wide-card quarterly-card" id="quarterly-card" hidden>
+            <div class="section-heading">
+              <div>
+                <h2>Quarterly financials &amp; production</h2>
+                <span>Company-level figures from the selected workbook</span>
+              </div>
+              <span id="quarterly-count"></span>
+            </div>
+            <p class="quarterly-summary" id="quarterly-summary"></p>
+            <div class="table-wrap">
+              <table>
+                <thead id="quarterly-head"></thead>
+                <tbody id="quarterly-body"></tbody>
+              </table>
+            </div>
+          </article>
+
           <article class="card wide-card">
             <div class="section-heading">
               <div>
@@ -297,7 +320,7 @@
             <div class="chart" id="chart" role="img" aria-label="Bar chart comparing forecast demand and inventory"></div>
             <div class="chart-legend">
               <span class="legend-item"><span class="legend-swatch"></span>Forecast demand</span>
-              <span class="legend-item"><span class="legend-swatch gold"></span>Current inventory</span>
+              <span class="legend-item"><span class="legend-swatch inventory"></span>Current inventory</span>
             </div>
           </article>
 
@@ -322,13 +345,13 @@
                 </thead>
                 <tbody id="results-table"></tbody>
               </table>
-              <div class="empty" id="empty-table" hidden>No product rows yet. Load the sample or upload a CSV.</div>
+              <div class="empty" id="empty-table" hidden>No product rows yet. Load the sample or upload a CSV or Excel workbook.</div>
             </div>
             <div class="decisions" id="decision-cards"></div>
           </article>
 
           <div class="notice">
-            <strong>Prototype, not a live company data feed.</strong> Sample numbers are fictional. The browser does not scrape Google, TikTok, SEC filings or other sites; CSVs are processed locally and not uploaded. Public search/social signals must be entered by a researcher and checked for comparability; use official APIs and their terms if building a production integration. Non-US brands may publish annual reports or Form 20-F rather than a 10-K. Price pressure is directional context, not a selling-price forecast. Never use a forecast to justify unsafe overtime, unfair pay or impossible supplier lead times.
+            <strong>Prototype, not a live company data feed.</strong> Sample numbers are fictional. The browser does not scrape Google, TikTok, SEC filings or other sites; selected CSV and Excel files are processed locally and not uploaded. Excel import loads the SheetJS library from a CDN and therefore needs an internet connection. Public search/social signals must be entered by a researcher and checked for comparability; use official APIs and their terms if building a production integration. Non-US brands may publish annual reports or Form 20-F rather than a 10-K. Price pressure is directional context, not a selling-price forecast. Never use a forecast to justify unsafe overtime, unfair pay or impossible supplier lead times.
           </div>
           <div class="source-foot">
             Method: a transparent baseline combines latest-period sales with clipped historical growth (25% weight), search-interest change (20%) and social-interest change (10%), then shows a ±20% planning range. This is a classroom prototype, not a validated machine-learning model.
@@ -351,6 +374,7 @@
 
       let products = sampleProducts.map((row) => ({ ...row }));
       let isSampleData = true;
+      let quarterlyData = null;
       const byId = (id) => document.getElementById(id);
       const number = (value, fallback = 0) => {
         const parsed = Number(value);
@@ -438,7 +462,10 @@
         byId("metric-period").textContent = `units · ${safeText(byId("period").value) || "next period"}`;
         byId("chart-period").textContent = safeText(byId("period").value) || "the next period";
         byId("product-count").textContent = `${results.length} product${results.length === 1 ? "" : "s"}`;
-        byId("mode-label").textContent = isSampleData ? "Illustrative sample data" : "User-supplied data";
+        byId("mode-label").textContent = quarterlyData
+          ? `${isSampleData ? "Quarterly data · sample products" : "Quarterly data · product data"}`
+          : isSampleData ? "Illustrative sample data" : "User-supplied product data";
+        renderQuarterlyData();
         byId("empty-table").hidden = results.length !== 0;
         const revenue = number(byId("annual-sales").value);
         const companyInventory = number(byId("company-inventory").value);
@@ -465,7 +492,7 @@
             <span class="chart-name" title="${escapeHtml(row.product)}">${escapeHtml(row.product)}</span>
             <div class="bar-pair" aria-hidden="true">
               <div class="bar-track"><div class="bar-fill" style="width:${demandWidth.toFixed(1)}%"></div></div>
-              <div class="bar-track"><div class="bar-fill surplus" style="width:${inventoryWidth.toFixed(1)}%"></div></div>
+              <div class="bar-track"><div class="bar-fill inventory" style="width:${inventoryWidth.toFixed(1)}%"></div></div>
             </div>
             <span class="chart-number">${rounded(row.demand)} demand</span>
           </div>`;
@@ -522,7 +549,7 @@
         byId("updated-time").textContent = `Updated ${new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date())}`;
       }
 
-      function parseCsv(text) {
+      function parseCsvRows(text) {
         const rows = [];
         let row = [];
         let cell = "";
@@ -551,19 +578,147 @@
         row.push(cell.trim());
         if (row.some((value) => value !== "")) rows.push(row);
         if (rows.length < 2) throw new Error("The CSV needs a header row and at least one product row.");
-        const headers = rows[0].map((header) => header.toLowerCase().replace(/^\uFEFF/, ""));
-        const required = ["product", "inventory", "units_sold"];
-        const missing = required.filter((header) => !headers.includes(header));
+        return rows;
+      }
+
+      function normalizedHeader(value) {
+        return safeText(value).replace(/^\uFEFF/, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      }
+
+      function findHeaderIndex(headers, aliases) {
+        const normalizedAliases = aliases.map(normalizedHeader);
+        return headers.findIndex((header) => normalizedAliases.includes(normalizedHeader(header)));
+      }
+
+      function quarterlyHeaderInfo(headers) {
+        const periodIndex = findHeaderIndex(headers, ["period", "fiscal period", "quarter ending", "reporting period", "date", "year quarter"]);
+        const quarterIndex = findHeaderIndex(headers, ["quarter", "fiscal quarter"]);
+        const yearIndex = quarterIndex >= 0 ? findHeaderIndex(headers, ["year", "fiscal year"]) : -1;
+        const productionIndex = findHeaderIndex(headers, ["production units", "units produced", "units_produced", "production quantity", "quantity produced", "production volume", "production"]);
+        const financialPattern = /revenue|sales|profit|income|cost|expense|margin|cash|debt|asset|liabilit|ebitda|earnings|turnover/i;
+        const financialIndexes = headers.reduce((indexes, header, index) => {
+          if (financialPattern.test(header) && !/unit|quantity|production|volume/i.test(header)) indexes.push(index);
+          return indexes;
+        }, []);
+        const resolvedPeriodIndex = periodIndex >= 0 ? periodIndex : quarterIndex;
+        return {
+          periodIndex: resolvedPeriodIndex,
+          quarterIndex,
+          yearIndex,
+          productionIndex,
+          financialIndexes
+        };
+      }
+
+      function looksLikeQuarterlyRows(rows) {
+        if (!rows.length) return false;
+        const info = quarterlyHeaderInfo(rows[0]);
+        return info.periodIndex >= 0 && info.productionIndex >= 0 && info.financialIndexes.length > 0;
+      }
+
+      function parseQuarterlyNumber(value, label, rowNumber) {
+        if (typeof value === "number" && Number.isFinite(value)) return value;
+        let text = safeText(value);
+        if (!text) throw new Error(`Missing ${label} on spreadsheet row ${rowNumber}.`);
+        const negative = /^\(.*\)$/.test(text);
+        text = text.replace(/^\((.*)\)$/, "$1").replace(/\b(?:USD|EUR|GBP|CAD|AUD|JPY)\b/gi, "").replace(/[$€£¥,\s]/g, "");
+        if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(text)) {
+          throw new Error(`Invalid number for "${label}" on spreadsheet row ${rowNumber}. Use plain numeric values.`);
+        }
+        const parsed = Number(text);
+        if (!Number.isFinite(parsed)) throw new Error(`Invalid number for "${label}" on spreadsheet row ${rowNumber}.`);
+        return negative ? -Math.abs(parsed) : parsed;
+      }
+
+      function parseQuarterlyRows(rows) {
+        if (rows.length < 2) throw new Error("The quarterly table needs a header row and at least one data row.");
+        const headers = rows[0].map((header) => safeText(header));
+        const info = quarterlyHeaderInfo(headers);
+        if (info.periodIndex < 0 || info.productionIndex < 0 || !info.financialIndexes.length) {
+          throw new Error("The quarterly table needs a quarter/period column, a production units column, and at least one financial column (for example revenue, sales, profit or income).");
+        }
+        const financialColumns = info.financialIndexes.map((index) => ({ index, label: headers[index] || `Financial ${index + 1}` }));
+        const quarters = rows.slice(1).reduce((result, values, index) => {
+          const rowNumber = index + 2;
+          const periodValue = safeText(values[info.periodIndex]);
+          const quarterValue = info.quarterIndex >= 0 ? safeText(values[info.quarterIndex]) : "";
+          const yearValue = info.yearIndex >= 0 ? safeText(values[info.yearIndex]) : "";
+          const period = quarterValue && yearValue
+            ? `${quarterValue} ${yearValue}`
+            : periodValue || [quarterValue, yearValue].filter(Boolean).join(" ");
+          const productionValue = safeText(values[info.productionIndex]);
+          const financialValues = financialColumns.map((column) => safeText(values[column.index]));
+          if (!period && !productionValue && financialValues.every((value) => !value)) return result;
+          if (!period) throw new Error(`Missing quarter or period on spreadsheet row ${rowNumber}.`);
+          const financials = financialColumns.map((column) => ({
+            label: column.label,
+            value: parseQuarterlyNumber(values[column.index], column.label, rowNumber)
+          }));
+          const productionUnits = parseQuarterlyNumber(productionValue, "production units", rowNumber);
+          if (productionUnits < 0) throw new Error(`Production units cannot be negative on spreadsheet row ${rowNumber}.`);
+          result.push({
+            period,
+            productionUnits,
+            financials
+          });
+          return result;
+        }, []);
+        if (!quarters.length) throw new Error("No quarterly data rows were found below the header.");
+        return { financialColumns, quarters };
+      }
+
+      function parseCsv(text) {
+        return parseProductRows(parseCsvRows(text), "CSV");
+      }
+
+      function productHeaderInfo(headers) {
+        return {
+          product: findHeaderIndex(headers, ["product", "product name", "item", "sku"]),
+          inventory: findHeaderIndex(headers, ["inventory", "current inventory", "stock", "current stock"]),
+          units_sold: findHeaderIndex(headers, ["units_sold", "units sold", "recent sales", "sales units"]),
+          optional: Object.fromEntries([
+            "category",
+            "previous_units_sold",
+            "search_change_pct",
+            "social_change_pct",
+            "material_cost_change_pct",
+            "emissions_kg_per_unit",
+            "lead_time_days",
+            "source_url"
+          ].map((column) => [column, findHeaderIndex(headers, [column])]))
+        };
+      }
+
+      function looksLikeProductRows(rows) {
+        if (!rows.length) return false;
+        const info = productHeaderInfo(rows[0]);
+        return info.product >= 0 && info.inventory >= 0 && info.units_sold >= 0;
+      }
+
+      function parseProductRows(rows, source) {
+        if (rows.length < 2) throw new Error(`The ${source} needs a header row and at least one product row.`);
+        const headers = rows[0].map((header) => safeText(header));
+        const info = productHeaderInfo(headers);
+        const missing = ["product", "inventory", "units_sold"].filter((column) => info[column] < 0);
         if (missing.length) throw new Error(`Missing required column${missing.length > 1 ? "s" : ""}: ${missing.join(", ")}.`);
         const data = rows.slice(1).map((values, index) => {
-          const record = Object.fromEntries(headers.map((header, column) => [header, values[column] ?? ""]));
+          const record = Object.fromEntries([
+            "product",
+            "inventory",
+            "units_sold",
+            ...Object.keys(info.optional)
+          ].map((column) => [
+            column,
+            info[column] >= 0 ? values[info[column]] ?? "" : info.optional[column] >= 0 ? values[info.optional[column]] ?? "" : ""
+          ]));
           const isBlank = (column) => record[column] == null || record[column] === "";
-          if (!safeText(record.product)) throw new Error(`Product name is missing on CSV row ${index + 2}.`);
+          const rowNumber = index + 2;
+          if (!safeText(record.product)) throw new Error(`Product name is missing on ${source} row ${rowNumber}.`);
           for (const column of ["inventory", "units_sold", "previous_units_sold", "search_change_pct", "social_change_pct", "material_cost_change_pct", "emissions_kg_per_unit", "lead_time_days"]) {
-            if (!isBlank(column) && !Number.isFinite(Number(record[column]))) throw new Error(`Invalid number in "${column}" on CSV row ${index + 2}.`);
+            if (!isBlank(column) && !Number.isFinite(Number(record[column]))) throw new Error(`Invalid number in "${column}" on ${source} row ${rowNumber}.`);
           }
           for (const column of ["inventory", "units_sold", "previous_units_sold", "emissions_kg_per_unit", "lead_time_days"]) {
-            if (!isBlank(column) && Number(record[column]) < 0) throw new Error(`"${column}" cannot be negative on CSV row ${index + 2}.`);
+            if (!isBlank(column) && Number(record[column]) < 0) throw new Error(`"${column}" cannot be negative on ${source} row ${rowNumber}.`);
           }
           return {
             product: safeText(record.product),
@@ -582,29 +737,121 @@
         return data;
       }
 
+      function loadXlsxLibrary() {
+        if (window.XLSX) return Promise.resolve(window.XLSX);
+        if (window.xlsxLibraryPromise) return window.xlsxLibraryPromise;
+        const loading = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+          script.onload = () => window.XLSX ? resolve(window.XLSX) : reject(new Error("The Excel reader loaded but is unavailable."));
+          script.onerror = () => reject(new Error("Could not load the Excel reader. Check your internet connection and try again."));
+          document.head.appendChild(script);
+        });
+        window.xlsxLibraryPromise = loading.catch((error) => {
+          window.xlsxLibraryPromise = null;
+          throw error;
+        });
+        return window.xlsxLibraryPromise;
+      }
+
+      function parseExcelWorkbook(workbook) {
+        for (const sheetName of workbook.SheetNames) {
+          const sheet = workbook.Sheets[sheetName];
+          const quarterlyRows = window.XLSX.utils.sheet_to_json(sheet, {
+            header: 1,
+            defval: "",
+            raw: false,
+            blankrows: false
+          });
+          for (let headerRow = 0; headerRow < Math.min(quarterlyRows.length - 1, 20); headerRow += 1) {
+            const rows = quarterlyRows.slice(headerRow);
+            if (looksLikeQuarterlyRows(rows)) {
+              return { type: "quarterly", data: parseQuarterlyRows(rows) };
+            }
+          }
+          const productRows = window.XLSX.utils.sheet_to_json(sheet, {
+            header: 1,
+            defval: "",
+            raw: true,
+            blankrows: false
+          });
+          for (let headerRow = 0; headerRow < Math.min(productRows.length - 1, 20); headerRow += 1) {
+            const rows = productRows.slice(headerRow);
+            if (looksLikeProductRows(rows)) {
+              return { type: "products", data: parseProductRows(rows, "spreadsheet") };
+            }
+          }
+        }
+        throw new Error("No supported table found. Product tables need product, inventory, and units_sold columns; quarterly tables need a period, production units, and a financial column.");
+      }
+
+      function renderQuarterlyData() {
+        const card = byId("quarterly-card");
+        if (!quarterlyData) {
+          card.hidden = true;
+          return;
+        }
+        const { financialColumns, quarters } = quarterlyData;
+        card.hidden = false;
+        byId("quarterly-count").textContent = `${quarters.length} quarter${quarters.length === 1 ? "" : "s"}`;
+        const latest = quarters[quarters.length - 1];
+        const latestFinancials = latest.financials.map((financial) => `${escapeHtml(financial.label)}: ${rounded(financial.value)}`).join(" · ");
+        byId("quarterly-summary").textContent = `Latest row: ${latest.period} · ${rounded(latest.productionUnits)} production units${latestFinancials ? ` · ${latestFinancials}` : ""}. Values and currency units are shown as provided; rows follow workbook order.`;
+        byId("quarterly-head").innerHTML = `<tr><th scope="col">Quarter / period</th>${financialColumns.map((column) => `<th scope="col">${escapeHtml(column.label)}</th>`).join("")}<th scope="col">Production units</th></tr>`;
+        byId("quarterly-body").innerHTML = quarters.map((quarter) => `<tr>
+          <td>${escapeHtml(quarter.period)}</td>
+          ${quarter.financials.map((financial) => `<td>${rounded(financial.value)}</td>`).join("")}
+          <td>${rounded(quarter.productionUnits)}</td>
+        </tr>`).join("");
+      }
+
       function showError(message) {
         const error = byId("error-message");
         error.textContent = message;
         error.style.display = "block";
       }
 
-      byId("run-button").addEventListener("click", () => {
+      byId("run-button").addEventListener("click", async () => {
         byId("error-message").style.display = "none";
+        byId("upload-status").textContent = "";
         const file = byId("csv-file").files[0];
         if (file) {
-          const reader = new FileReader();
-          reader.onerror = () => showError("Could not read the selected CSV file.");
-          reader.onload = () => {
-            try {
-              products = parseCsv(String(reader.result));
-              isSampleData = false;
-              byId("mode-label").textContent = "User-supplied data";
+          try {
+            const extension = file.name.split(".").pop().toLowerCase();
+            if (extension === "csv") {
+              const text = await file.text();
+              const rows = parseCsvRows(text);
+              if (looksLikeQuarterlyRows(rows)) {
+                quarterlyData = parseQuarterlyRows(rows);
+                byId("upload-status").textContent = `Loaded quarterly financials and production from ${file.name}.`;
+              } else {
+                products = parseCsv(text);
+                quarterlyData = null;
+                isSampleData = false;
+                byId("upload-status").textContent = `Loaded product-level data from ${file.name}.`;
+              }
               render();
-            } catch (error) {
-              showError(error instanceof Error ? error.message : "Could not parse this CSV file.");
+              return;
             }
-          };
-          reader.readAsText(file);
+            if (extension !== "xlsx" && extension !== "xls") {
+              throw new Error("Choose a .xlsx, .xls, or .csv file.");
+            }
+            const XLSX = await loadXlsxLibrary();
+            const workbook = XLSX.read(await file.arrayBuffer(), { type: "array" });
+            const imported = parseExcelWorkbook(workbook);
+            if (imported.type === "quarterly") {
+              quarterlyData = imported.data;
+              byId("upload-status").textContent = `Loaded quarterly financials and production from ${file.name}.`;
+            } else {
+              products = imported.data;
+              quarterlyData = null;
+              isSampleData = false;
+              byId("upload-status").textContent = `Loaded product-level data from ${file.name}.`;
+            }
+            render();
+          } catch (error) {
+            showError(error instanceof Error ? error.message : "Could not read this file.");
+          }
           return;
         }
         render();
@@ -612,6 +859,7 @@
 
       byId("sample-button").addEventListener("click", () => {
         products = sampleProducts.map((row) => ({ ...row }));
+        quarterlyData = null;
         isSampleData = true;
         byId("brand-name").value = "Sample Fashion Co.";
         byId("annual-sales").value = "";
@@ -621,6 +869,7 @@
         byId("social-source").value = "";
         byId("signal-window").value = "Last 28 days vs prior 28 days";
         byId("csv-file").value = "";
+        byId("upload-status").textContent = "Sample products restored. Upload product data as CSV or Excel, or add a quarterly workbook.";
         byId("search-change").value = "12";
         byId("social-change").value = "18";
         byId("cost-change").value = "3";
